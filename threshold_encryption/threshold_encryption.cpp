@@ -58,33 +58,32 @@ EncryptionProfile resolveEncryptionProfile( EncryptionVersion version ) {
  * @param message The plaintext message to be encrypted
  * @param commonPublic The common public key(s) used for threshold encryption
  * @param metaData Encryption metadata (encryption profile, optional AES/TE AAD)
- * @param seed Optional 256-bit seed for deterministic encryption; if omitted, generates random key/scalar
+ * @param seed Optional 256-bit seed for deterministic encryption; if omitted, generates random
+ * key/scalar
  *
  * @return CipherResult containing:
- *         - ciphertext: Shared pointer to Ciphertext (threshold-encrypted AES key(s) and AES-encrypted message)
+ *         - ciphertext: Shared pointer to Ciphertext (threshold-encrypted AES key(s) and
+ * AES-encrypted message)
  *         - randomSecret: The random secret (scalar) used during encryption
  */
 CipherResult encryptWithAESInternal( const std::vector< uint8_t >& message,
     const std::vector< algebra::G2Point >& commonPublic, const EncryptMetaData& metaData,
     const std::optional< Seed256 >& seed = std::nullopt ) {
     const EncryptionProfile profile = resolveEncryptionProfile( metaData.encryptionVersion );
-    AesGcmCipher aesGcmCipher = seed.has_value() ?
-        AesGcmCipher( *seed, profile.aesGcmVersion ) :
-        AesGcmCipher( profile.aesGcmVersion );
+    AesGcmCipher aesGcmCipher = seed.has_value() ? AesGcmCipher( *seed, profile.aesGcmVersion ) :
+                                                   AesGcmCipher( profile.aesGcmVersion );
     const AES256Key& key = aesGcmCipher.getKey();
 
     CipheredKeyResult cipheredKeyResult =
         TE::cipherAesKey( key, commonPublic, metaData.associatedDataTE, seed, profile.teVersion );
 
     std::vector< uint8_t > messageToCipher( message );
-    messageToCipher.insert(
-        messageToCipher.end(), cipheredKeyResult.randomSecret.begin(),
+    messageToCipher.insert( messageToCipher.end(), cipheredKeyResult.randomSecret.begin(),
         cipheredKeyResult.randomSecret.end() );
 
     auto encryptedMessage = aesGcmCipher.encrypt( messageToCipher, metaData.associatedDataAesGcm );
-    std::shared_ptr< Ciphertext > ciphertext =
-        std::make_shared< Ciphertext >(
-            cipheredKeyResult.cipheredKeys, encryptedMessage, true, profile.teVersion );
+    std::shared_ptr< Ciphertext > ciphertext = std::make_shared< Ciphertext >(
+        cipheredKeyResult.cipheredKeys, encryptedMessage, true, profile.teVersion );
 
     return { ciphertext, cipheredKeyResult.randomSecret };
 }

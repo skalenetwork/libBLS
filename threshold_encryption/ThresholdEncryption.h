@@ -182,7 +182,8 @@ public:
         const std::vector< std::vector< uint8_t > >* _associatedDataTE = nullptr );
 
     /**
-     * @brief Combines a threshold-sized subset of decryption shares to reconstruct the original AES key.
+     * @brief Combines a threshold-sized subset of decryption shares to reconstruct the original AES
+     * key.
      *
      * @param _cipheredKey The encrypted AESKey used to encrypt the message held by Ciphertext
      * struct
@@ -195,7 +196,8 @@ public:
      * only entries whose corresponding result is true. A corrupted share is not
      * rejected here and produces an incorrect key.
      */
-    static AES256Key combineValidatedShares( const CipheredKey& _cipheredKey, TEDecryptSet& _decryptionSet );
+    static AES256Key combineValidatedShares(
+        const CipheredKey& _cipheredKey, TEDecryptSet& _decryptionSet );
 
     static std::vector< std::optional< AES256Key > > combineValidatedSharesBatch(
         std::vector< CipheredKey >& _cipheredKeys, std::vector< TEDecryptSet >& _decryptionSets );

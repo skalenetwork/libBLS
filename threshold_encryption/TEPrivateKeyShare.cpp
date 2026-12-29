@@ -32,7 +32,8 @@ TEPrivateKeyShare::TEPrivateKeyShare( const std::string& _fieldStr, Base _base, 
     : TEBase( _requiredSigners, _totalSigners ), signerIndex( _signerIndex ) {
     if ( _signerIndex == 0 || _signerIndex > _totalSigners ) {
         throw ThresholdUtils::IncorrectInput( "Invalid signer index " +
-            std::to_string( _signerIndex ) + ": must be between 1 and total signers" );
+                                              std::to_string( _signerIndex ) +
+                                              ": must be between 1 and total signers" );
     }
 
     privateKey = algebra::FrScalar::fromString( _fieldStr, _base );
@@ -49,7 +50,8 @@ TEPrivateKeyShare::TEPrivateKeyShare( const algebra::FrScalar& _skeyShare, size_
       signerIndex( _signerIndex ) {
     if ( _signerIndex == 0 || _signerIndex > _totalSigners ) {
         throw ThresholdUtils::IncorrectInput( "Invalid signer index " +
-            std::to_string( _signerIndex ) + ": must be between 1 and total signers" );
+                                              std::to_string( _signerIndex ) +
+                                              ": must be between 1 and total signers" );
     }
 
     if ( _skeyShare.isZero() ) {

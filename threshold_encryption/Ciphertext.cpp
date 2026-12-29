@@ -18,7 +18,7 @@ const std::vector< uint8_t > Ciphertext::toBytes() const {
     validateVersionConsistency();
 
     // Calculate total size needed
-    size_t totalSize = HEADER_SIZE +  // for header
+    size_t totalSize = HEADER_SIZE +                                             // for header
                        ( keys.size() * CipheredKey::CIPHERED_KEY_SIZE_BYTES ) +  // for all keys
                        data->size();                                             // for data
 
@@ -62,8 +62,7 @@ Ciphertext Ciphertext::fromBytes( const std::vector< uint8_t >& bytes, bool _val
     size_t numKeys = static_cast< uint8_t >( keyCount );
 
     // Check that the input matches the number of keys
-    size_t expectedMinSize = HEADER_SIZE +
-                             ( numKeys * CipheredKey::CIPHERED_KEY_SIZE_BYTES ) +
+    size_t expectedMinSize = HEADER_SIZE + ( numKeys * CipheredKey::CIPHERED_KEY_SIZE_BYTES ) +
                              RANDOM_SECRET_SIZE_BYTES + 1;  // +1 for at least 1 byte of actual data
     if ( bytes.size() < expectedMinSize )
         throw ThresholdUtils::IncorrectInput(
@@ -152,7 +151,8 @@ std::pair< TEVersion, Ciphertext::KeyCount > Ciphertext::parseHeader( uint8_t he
 
     if ( rawKeyCount != static_cast< uint8_t >( KeyCount::ONE ) &&
          rawKeyCount != static_cast< uint8_t >( KeyCount::TWO ) ) {
-        throw ThresholdUtils::IncorrectInput( "Ciphertext must contain exactly 1 or 2 keys. Got " + std::to_string( rawKeyCount ) );
+        throw ThresholdUtils::IncorrectInput(
+            "Ciphertext must contain exactly 1 or 2 keys. Got " + std::to_string( rawKeyCount ) );
     }
 
     return { static_cast< TEVersion >( rawVersion ), static_cast< KeyCount >( rawKeyCount ) };

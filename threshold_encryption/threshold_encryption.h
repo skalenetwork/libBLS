@@ -30,8 +30,8 @@ along with libBLS. If not, see <https://www.gnu.org/licenses/>.
 #include <utility>
 #include <vector>
 
-#include "TEBase.h"
 #include "EncryptionVersion.h"
+#include "TEBase.h"
 #include "backends/algebra.hpp"
 #include <tools/utils.h>
 
@@ -113,14 +113,12 @@ public:
     static CipheredKeyResult cipherAesKey( const AES256Key& key,
         const algebra::G2Point& commonPublic,
         const std::optional< std::vector< uint8_t > >& associatedDataTE,
-        const std::optional< Seed256 >& seed,
-        TEVersion version = LATEST_TE_VERSION );
+        const std::optional< Seed256 >& seed, TEVersion version = LATEST_TE_VERSION );
 
     static CipheredKeyResult cipherAesKey( const AES256Key& key,
         const std::vector< algebra::G2Point >& commonPublic,
         const std::optional< std::vector< uint8_t > >& associatedDataTE,
-        const std::optional< Seed256 >& seed,
-        TEVersion version = LATEST_TE_VERSION );
+        const std::optional< Seed256 >& seed, TEVersion version = LATEST_TE_VERSION );
 
     static CipherResult encryptWithAES( const std::vector< uint8_t >& message,
         const algebra::G2Point& commonPublic,

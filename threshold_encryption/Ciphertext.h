@@ -68,8 +68,8 @@ public:
             validate();
     }
 
-    Ciphertext( const CipheredKey& _key, const std::vector< uint8_t >& _data,
-        bool _validate = true, TEVersion _version = LATEST_TE_VERSION )
+    Ciphertext( const CipheredKey& _key, const std::vector< uint8_t >& _data, bool _validate = true,
+        TEVersion _version = LATEST_TE_VERSION )
         : keys( { _key } ),
           data( std::make_shared< std::vector< uint8_t > >( _data ) ),
           version( _version ) {
@@ -123,7 +123,7 @@ private:
     static constexpr uint8_t HEADER_SIZE = sizeof( uint8_t );
     static constexpr uint8_t VERSION_SHIFT_BITS = 2;
     static constexpr uint8_t KEY_COUNT_MASK = 0x03;  // 0000 0011
-    static constexpr uint8_t VERSION_MASK   = 0xFC;  // 1111 1100
+    static constexpr uint8_t VERSION_MASK = 0xFC;    // 1111 1100
 
     static uint8_t buildHeader( TEVersion version, KeyCount keyCount );
     static std::pair< TEVersion, KeyCount > parseHeader( uint8_t header );

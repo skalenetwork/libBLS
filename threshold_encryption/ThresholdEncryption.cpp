@@ -46,9 +46,9 @@ Ciphertext encryptInternal( const std::vector< uint8_t >& _message,
         rawPublicKeys.push_back( publicKey.getPublicKeyRaw() );
     }
 
-    CipherResult cipher = _seed ?
-        TE::encryptWithAESDeterministic( _message, rawPublicKeys, *_seed, _metaData ) :
-        TE::encryptWithAES( _message, rawPublicKeys, _metaData );
+    CipherResult cipher =
+        _seed ? TE::encryptWithAESDeterministic( _message, rawPublicKeys, *_seed, _metaData ) :
+                TE::encryptWithAES( _message, rawPublicKeys, _metaData );
 
     if ( !cipher.ciphertext ) {
         throw ThresholdUtils::IsNotWellFormed( "ciphertext is null" );
@@ -145,15 +145,14 @@ Ciphertext ThresholdEncryption::encrypt( const std::vector< uint8_t >& _message,
 }
 
 Ciphertext ThresholdEncryption::encryptDeterministic( const std::vector< uint8_t >& _message,
-    const TEPublicKey& _commonPublic, const Seed256& _seed,
-    const EncryptMetaData& _metaData ) {
+    const TEPublicKey& _commonPublic, const Seed256& _seed, const EncryptMetaData& _metaData ) {
     return encryptDeterministic(
         _message, std::vector< TEPublicKey >{ _commonPublic }, _seed, _metaData );
 }
 
-Ciphertext ThresholdEncryption::encryptDeterministic(
-    const std::vector< uint8_t >& _message, const std::vector< TEPublicKey >& _commonPublic,
-    const Seed256& _seed, const EncryptMetaData& _metaData ) {
+Ciphertext ThresholdEncryption::encryptDeterministic( const std::vector< uint8_t >& _message,
+    const std::vector< TEPublicKey >& _commonPublic, const Seed256& _seed,
+    const EncryptMetaData& _metaData ) {
     return encryptInternal( _message, _commonPublic, _metaData, _seed );
 }
 
@@ -407,8 +406,8 @@ std::vector< std::optional< AES256Key > > ThresholdEncryption::combineValidatedS
 
     for ( size_t i = 0; i < _cipheredKeys.size(); ++i ) {
         try {
-            results.push_back(
-                ThresholdEncryption::combineValidatedShares( _cipheredKeys[i], _decryptionSets[i] ) );
+            results.push_back( ThresholdEncryption::combineValidatedShares(
+                _cipheredKeys[i], _decryptionSets[i] ) );
         } catch ( const std::exception& e ) {
             std::cerr << "Error combining shares for ciphertext " << i << ": " << e.what() << "\n";
             results.push_back( std::nullopt );

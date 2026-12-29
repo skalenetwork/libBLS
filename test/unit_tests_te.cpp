@@ -495,7 +495,8 @@ BOOST_AUTO_TEST_CASE( AesGcmVersionDeterministicIvAadBinding ) {
     std::vector< uint8_t > aad1 = { 0xAA, 0xBB, 0xCC };
     std::vector< uint8_t > aad2 = { 0xDD, 0xEE, 0xFF };
 
-    // Under V0: same seed, same counter (0), same plaintext -> IV is identical despite different AAD
+    // Under V0: same seed, same counter (0), same plaintext -> IV is identical despite different
+    // AAD
     libBLS::AesGcmCipher cipherV0_1{ seed, libBLS::AesGcmVersion::V0 };
     libBLS::AesGcmCipher cipherV0_2{ seed, libBLS::AesGcmVersion::V0 };
 
@@ -506,10 +507,10 @@ BOOST_AUTO_TEST_CASE( AesGcmVersionDeterministicIvAadBinding ) {
     std::vector< uint8_t > ivV0_1( ctV0_1.begin(), ctV0_1.begin() + libBLS::AES_GCM_IV_SIZE );
     std::vector< uint8_t > ivV0_2( ctV0_2.begin(), ctV0_2.begin() + libBLS::AES_GCM_IV_SIZE );
 
-    std::vector< uint8_t > bodyV0_1( ctV0_1.begin() + libBLS::AES_GCM_IV_SIZE,
-        ctV0_1.end() - libBLS::AES_GCM_TAG_SIZE );
-    std::vector< uint8_t > bodyV0_2( ctV0_2.begin() + libBLS::AES_GCM_IV_SIZE,
-        ctV0_2.end() - libBLS::AES_GCM_TAG_SIZE );
+    std::vector< uint8_t > bodyV0_1(
+        ctV0_1.begin() + libBLS::AES_GCM_IV_SIZE, ctV0_1.end() - libBLS::AES_GCM_TAG_SIZE );
+    std::vector< uint8_t > bodyV0_2(
+        ctV0_2.begin() + libBLS::AES_GCM_IV_SIZE, ctV0_2.end() - libBLS::AES_GCM_TAG_SIZE );
 
     std::vector< uint8_t > tagV0_1( ctV0_1.end() - libBLS::AES_GCM_TAG_SIZE, ctV0_1.end() );
     std::vector< uint8_t > tagV0_2( ctV0_2.end() - libBLS::AES_GCM_TAG_SIZE, ctV0_2.end() );
@@ -532,10 +533,10 @@ BOOST_AUTO_TEST_CASE( AesGcmVersionDeterministicIvAadBinding ) {
     std::vector< uint8_t > ivV1_1( ctV1_1.begin(), ctV1_1.begin() + libBLS::AES_GCM_IV_SIZE );
     std::vector< uint8_t > ivV1_2( ctV1_2.begin(), ctV1_2.begin() + libBLS::AES_GCM_IV_SIZE );
 
-    std::vector< uint8_t > bodyV1_1( ctV1_1.begin() + libBLS::AES_GCM_IV_SIZE,
-        ctV1_1.end() - libBLS::AES_GCM_TAG_SIZE );
-    std::vector< uint8_t > bodyV1_2( ctV1_2.begin() + libBLS::AES_GCM_IV_SIZE,
-        ctV1_2.end() - libBLS::AES_GCM_TAG_SIZE );
+    std::vector< uint8_t > bodyV1_1(
+        ctV1_1.begin() + libBLS::AES_GCM_IV_SIZE, ctV1_1.end() - libBLS::AES_GCM_TAG_SIZE );
+    std::vector< uint8_t > bodyV1_2(
+        ctV1_2.begin() + libBLS::AES_GCM_IV_SIZE, ctV1_2.end() - libBLS::AES_GCM_TAG_SIZE );
 
     // In V1, both IVs and ciphertext bodies must be distinct (fresh keystream per AAD)
     BOOST_REQUIRE( ivV1_1 != ivV1_2 );
@@ -1318,13 +1319,11 @@ BOOST_AUTO_TEST_CASE( CiphertextRejectsMismatchedKeyVersions ) {
     auto v1Key = libBLS::CipheredKey::random( libBLS::TEVersion::V1 );
 
     // A V0 key must not be serialized under a V1 ciphertext header.
-    BOOST_REQUIRE_THROW(
-        libBLS::Ciphertext( v0Key, payload, true, libBLS::TEVersion::V1 ),
+    BOOST_REQUIRE_THROW( libBLS::Ciphertext( v0Key, payload, true, libBLS::TEVersion::V1 ),
         libBLS::ThresholdUtils::IsNotWellFormed );
 
     // The inverse mismatch must also be rejected.
-    BOOST_REQUIRE_THROW(
-        libBLS::Ciphertext( v1Key, payload, true, libBLS::TEVersion::V0 ),
+    BOOST_REQUIRE_THROW( libBLS::Ciphertext( v1Key, payload, true, libBLS::TEVersion::V0 ),
         libBLS::ThresholdUtils::IsNotWellFormed );
 
     // Validation can be disabled for construction, but serialization must still
@@ -1352,8 +1351,7 @@ BOOST_AUTO_TEST_CASE( LegacyV0MaskingDecapsulationCompatibility ) {
     std::string hashHex = libBLS::TE::Hash( Y );
 
     // V0 Mask: raw ASCII characters
-    libBLS::AES256Key v0Mask =
-        libBLS::TE::deriveMaskFromHash( hashHex, libBLS::TEVersion::V0 );
+    libBLS::AES256Key v0Mask = libBLS::TE::deriveMaskFromHash( hashHex, libBLS::TEVersion::V0 );
     for ( size_t i = 0; i < libBLS::AES_256_KEY_SIZE_BYTES; ++i ) {
         BOOST_REQUIRE_EQUAL( v0Mask[i], static_cast< uint8_t >( hashHex[i] ) );
     }
@@ -1379,8 +1377,7 @@ BOOST_AUTO_TEST_CASE( LegacyV0MaskingDecapsulationCompatibility ) {
     BOOST_REQUIRE( recoveredKeyV0 == originalKey );
 
     // Compare with V1 masking for the same ephemeral r and key -> masks must differ
-    libBLS::AES256Key v1Mask =
-        libBLS::TE::deriveMaskFromHash( hashHex, libBLS::TEVersion::V1 );
+    libBLS::AES256Key v1Mask = libBLS::TE::deriveMaskFromHash( hashHex, libBLS::TEVersion::V1 );
     BOOST_REQUIRE( v0Mask != v1Mask );
 
     libBLS::AES256Key V_v1;
@@ -1406,7 +1403,8 @@ BOOST_AUTO_TEST_CASE( LegacyV0MaskingDecapsulationCompatibility ) {
     libBLS::AES256Key wrongRecoveredKey = te_instance.CombineShares( mismatchedKey, shares );
     BOOST_REQUIRE( wrongRecoveredKey != originalKey );
 
-    // Full roundtrip: V0 serialized wire bytes -> Ciphertext::fromBytes -> CombineShares -> AES decrypt
+    // Full roundtrip: V0 serialized wire bytes -> Ciphertext::fromBytes -> CombineShares -> AES
+    // decrypt
     std::string testMsg = "Legacy V0 payload compatibility test message!";
     std::vector< uint8_t > plaintext( testMsg.begin(), testMsg.end() );
     libBLS::AesGcmCipher aesGcm( originalKey, libBLS::AesGcmVersion::V1 );

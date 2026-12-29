@@ -132,7 +132,8 @@ int main() {
         for ( size_t msg = 0; msg < nMessagesBatch; ++msg ) {
             for ( const auto& cipheredkey : ciphertexts[msg]->getKeys() ) {
                 libBLS::AES256Key decipheredKey =
-                    libBLS::ThresholdEncryption::combineValidatedShares( cipheredkey, decription_sets[msg] );
+                    libBLS::ThresholdEncryption::combineValidatedShares(
+                        cipheredkey, decription_sets[msg] );
                 libBLS::ThresholdEncryption::validateCombinedDecryption(
                     *ciphertexts[msg], decipheredKey, keys.commonPublic );
                 std::vector< uint8_t > decipheredMsg =

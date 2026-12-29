@@ -154,7 +154,8 @@ BOOST_AUTO_TEST_CASE( ThresholdEncryptionWrappers ) {
     // combine shares
     std::vector< std::optional< libBLS::AES256Key > > keys_deciphered = [&]() {
         ScopedTimer timer( combine_shares_total_ms );
-        return libBLS::ThresholdEncryption::combineValidatedSharesBatchParallel( cipheredKeys, decryptSets );
+        return libBLS::ThresholdEncryption::combineValidatedSharesBatchParallel(
+            cipheredKeys, decryptSets );
     }();
 
     std::vector< libBLS::AES256Key > combinedSharesValidation;

@@ -40,8 +40,7 @@ bool TEDecryptSet::addValidatedDecryptShare( const TEDecryptionShare& _share ) {
 
     const size_t signerIndex = _share.getSignerIndex();
     if ( signerIndex == 0 || signerIndex > totalSigners ) {
-        throw ThresholdUtils::IncorrectInput(
-            "Signer index must be between 1 and total signers" );
+        throw ThresholdUtils::IncorrectInput( "Signer index must be between 1 and total signers" );
     }
 
     if ( decrypts.size() == totalSigners ) {
