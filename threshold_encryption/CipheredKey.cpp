@@ -27,7 +27,7 @@ std::array< uint8_t, CipheredKey::CIPHERED_KEY_SIZE_BYTES > CipheredKey::toBytes
 
 
 CipheredKey CipheredKey::fromBytes(
-    std::array< uint8_t, CIPHERED_KEY_SIZE_BYTES > _bytes, bool _validate, TEVersion _version ) {
+    std::array< uint8_t, CIPHERED_KEY_SIZE_BYTES > _bytes, TEVersion _version, bool _validate ) {
     std::array< uint8_t, G2_SIZE_BYTES > uBytes;
     std::array< uint8_t, AES_256_KEY_SIZE_BYTES > vBytes;
     std::array< uint8_t, G1_SIZE_BYTES > wBytes;

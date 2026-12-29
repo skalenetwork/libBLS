@@ -92,7 +92,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptDecryptWithAAD ) {
     std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
 
     // Encrypt with both AADs
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataAesGcm = aadAES;
     metaData.associatedDataTE = aadTE;
     libBLS::Ciphertext cypher =
@@ -143,7 +143,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptDecryptWithWrongAAD ) {
     std::vector< uint8_t > wrong_aadTE = { 0xAA, 0xBB, 0xCC, 0xDD };
 
     // Encrypt with both AADs
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataAesGcm = aadAES;
     metaData.associatedDataTE = aadTE;
     libBLS::Ciphertext cypher =
@@ -196,7 +196,7 @@ BOOST_AUTO_TEST_CASE( TEValidateDecryptionShareWithWrongAAD ) {
     std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, 0x04 };
     std::vector< uint8_t > wrong_aadTE = { 0xAA, 0xBB, 0xCC, 0xDD };
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataTE = aadTE;
     libBLS::Ciphertext cypher =
         libBLS::ThresholdEncryption::encrypt( message, keys.commonPublic, metaData );
@@ -236,7 +236,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptWithTEAADOnly ) {
 
     std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, 0x04 };
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataTE = aadTE;  // Only TE AAD, no AES AAD
 
     libBLS::Ciphertext cypher =
@@ -280,7 +280,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptWithAESAADOnly ) {
 
     std::vector< uint8_t > aadAES = { 0xDE, 0xAD, 0xBE, 0xEF };
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataAesGcm = aadAES;  // Only AES AAD, no TE AAD
 
     libBLS::Ciphertext cypher =
@@ -325,7 +325,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptWithEmptyAAD ) {
     std::vector< uint8_t > emptyAadAES = {};
     std::vector< uint8_t > emptyAadTE = {};
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataAesGcm = emptyAadAES;
     metaData.associatedDataTE = emptyAadTE;
 
@@ -367,7 +367,7 @@ BOOST_AUTO_TEST_CASE( TEValidateWithoutAADOnAADEncrypted ) {
 
     std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, 0x04 };
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataTE = aadTE;
 
     libBLS::Ciphertext cypher =
@@ -401,7 +401,7 @@ BOOST_AUTO_TEST_CASE( TEBatchValidationWithAAD ) {
         std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, static_cast< uint8_t >( i ) };
         aadVec.push_back( aadTE );
 
-        libBLS::EncryptMetaData metaData;
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
         metaData.associatedDataTE = aadTE;
 
         libBLS::Ciphertext cypher =
@@ -450,7 +450,7 @@ BOOST_AUTO_TEST_CASE( TEBatchValidationWithPartialAAD ) {
         std::vector< uint8_t > aadTE = { 0x01, 0x02, 0x03, static_cast< uint8_t >( i ) };
         aadVec.push_back( aadTE );
 
-        libBLS::EncryptMetaData metaData;
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
         metaData.associatedDataTE = aadTE;
 
         libBLS::Ciphertext cypher =
@@ -519,7 +519,7 @@ BOOST_AUTO_TEST_CASE( TEBatchValidationWithEmptyAADEntries ) {
             std::vector< uint8_t > aadTE = { 0xAA, 0xBB, static_cast< uint8_t >( i ) };
             aadVec.push_back( aadTE );
 
-            libBLS::EncryptMetaData metaData;
+            libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
             metaData.associatedDataTE = aadTE;
 
             libBLS::Ciphertext cypher =
@@ -604,7 +604,7 @@ BOOST_AUTO_TEST_CASE( TEDecryptionSharesBatchValidationWithPartialAAD ) {
         std::vector< uint8_t > aadTE = { 0x10, 0x20, static_cast< uint8_t >( i ) };
         aadVec.push_back( aadTE );
 
-        libBLS::EncryptMetaData metaData;
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
         metaData.associatedDataTE = aadTE;
 
         libBLS::Ciphertext cypher =
@@ -726,7 +726,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptDeterministicSeededKeyAndScalar ) {
 
     std::vector< libBLS::algebra::G2Point > rawPublicKeys = { keys.commonPublic.getPublicKeyRaw() };
 
-    libBLS::EncryptMetaData metaDataA;
+    libBLS::EncryptMetaData metaDataA( libBLS::EncryptionVersion::V1 );
 
     libBLS::CipherResult cipher1 = libBLS::TE::encryptWithAESDeterministic(
         message, rawPublicKeys, seedA, metaDataA );
@@ -739,7 +739,7 @@ BOOST_AUTO_TEST_CASE( TEEncryptDeterministicSeededKeyAndScalar ) {
     BOOST_CHECK( cipher1.ciphertext->getKeys() == cipher2.ciphertext->getKeys() );
     BOOST_CHECK( cipher1.ciphertext->toBytes() == cipher2.ciphertext->toBytes() );
 
-    libBLS::EncryptMetaData metaDataB;
+    libBLS::EncryptMetaData metaDataB( libBLS::EncryptionVersion::V1 );
     libBLS::CipherResult cipher3 = libBLS::TE::encryptWithAESDeterministic(
         message, rawPublicKeys, seedB, metaDataB );
 
@@ -794,12 +794,12 @@ BOOST_AUTO_TEST_CASE( TESeededCrossNodeDeterminism ) {
     std::vector< libBLS::algebra::G2Point > rawPublicKeys = { keys.commonPublic.getPublicKeyRaw() };
 
     // Simulate Node A encryption
-    libBLS::EncryptMetaData metaDataNodeA;
+    libBLS::EncryptMetaData metaDataNodeA( libBLS::EncryptionVersion::V1 );
     libBLS::CipherResult cipherNodeA = libBLS::TE::encryptWithAESDeterministic(
         message, rawPublicKeys, sharedSeed, metaDataNodeA );
 
     // Simulate Node B encryption (independent, same seed)
-    libBLS::EncryptMetaData metaDataNodeB;
+    libBLS::EncryptMetaData metaDataNodeB( libBLS::EncryptionVersion::V1 );
     libBLS::CipherResult cipherNodeB = libBLS::TE::encryptWithAESDeterministic(
         message, rawPublicKeys, sharedSeed, metaDataNodeB );
 
@@ -829,7 +829,8 @@ BOOST_AUTO_TEST_CASE( TESeededMultipleMessageSequence ) {
     std::vector< libBLS::algebra::G2Point > rawPublicKeys = { keys.commonPublic.getPublicKeyRaw() };
 
     // Node A encrypts 3 messages in sequence
-    libBLS::EncryptMetaData metaA1, metaA2, metaA3;
+    libBLS::EncryptMetaData metaA1( libBLS::EncryptionVersion::V1 ),
+        metaA2( libBLS::EncryptionVersion::V1 ), metaA3( libBLS::EncryptionVersion::V1 );
     auto cipherA1 = libBLS::TE::encryptWithAESDeterministic(
         msg1, rawPublicKeys, seed, metaA1 );
     auto cipherA2 = libBLS::TE::encryptWithAESDeterministic(
@@ -838,7 +839,8 @@ BOOST_AUTO_TEST_CASE( TESeededMultipleMessageSequence ) {
         msg3, rawPublicKeys, seed, metaA3 );
 
     // Node B encrypts same 3 messages in same sequence
-    libBLS::EncryptMetaData metaB1, metaB2, metaB3;
+    libBLS::EncryptMetaData metaB1( libBLS::EncryptionVersion::V1 ),
+        metaB2( libBLS::EncryptionVersion::V1 ), metaB3( libBLS::EncryptionVersion::V1 );
     auto cipherB1 = libBLS::TE::encryptWithAESDeterministic(
         msg1, rawPublicKeys, seed, metaB1 );
     auto cipherB2 = libBLS::TE::encryptWithAESDeterministic(
@@ -873,7 +875,7 @@ BOOST_AUTO_TEST_CASE( TESeededEncryptionDecryptionFlow ) {
     seed.data.fill( 0xEF );
 
     // Encrypt with seed using high-level wrapper
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     libBLS::Ciphertext ciphertext = libBLS::ThresholdEncryption::encryptDeterministic(
         message, keys.commonPublic, seed, metaData );
 
@@ -1332,10 +1334,9 @@ BOOST_AUTO_TEST_CASE( ThresholdEncryptionV1WireRoundTrip ) {
     const std::vector< uint8_t > aesAad = { 0xDE, 0xAD, 0xBE, 0xEF };
     const std::vector< uint8_t > teAad = { 0x01, 0x02, 0x03, 0x04 };
 
-    libBLS::EncryptMetaData metaData;
+    libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
     metaData.associatedDataAesGcm = aesAad;
     metaData.associatedDataTE = teAad;
-    metaData.encryptionVersion = libBLS::EncryptionVersion::V1;
 
     auto decryptSerializedV1 = [&]( const libBLS::Ciphertext& encrypted ) {
         BOOST_REQUIRE( encrypted.getVersion() == libBLS::TEVersion::V1 );
@@ -1484,8 +1485,7 @@ BOOST_AUTO_TEST_CASE( ThresholdEncryptionDeterministicEncryptionVersionProfiles 
     libBLS::Seed256 seed{};
     seed.data.fill( 0x37 );
 
-    libBLS::EncryptMetaData v0MetaData;
-    v0MetaData.encryptionVersion = libBLS::EncryptionVersion::V0;
+    libBLS::EncryptMetaData v0MetaData( libBLS::EncryptionVersion::V0 );
     const libBLS::Ciphertext v0Ciphertext = libBLS::ThresholdEncryption::encryptDeterministic(
         message, keys.commonPublic, seed, v0MetaData );
     const libBLS::Ciphertext v0CiphertextAgain =
@@ -1505,8 +1505,7 @@ BOOST_AUTO_TEST_CASE( ThresholdEncryptionDeterministicEncryptionVersionProfiles 
     BOOST_REQUIRE( v0RandomCiphertext.getVersion() == libBLS::TEVersion::V0 );
     BOOST_REQUIRE( v0RandomCiphertext.getKeys()[0].getVersion() == libBLS::TEVersion::V0 );
 
-    libBLS::EncryptMetaData v1MetaData;
-    v1MetaData.encryptionVersion = libBLS::EncryptionVersion::V1;
+    libBLS::EncryptMetaData v1MetaData( libBLS::EncryptionVersion::V1 );
     const libBLS::Ciphertext v1Ciphertext = libBLS::ThresholdEncryption::encryptDeterministic(
         message, keys.commonPublic, seed, v1MetaData );
     BOOST_REQUIRE( v1Ciphertext.getVersion() == libBLS::TEVersion::V1 );
@@ -1625,6 +1624,45 @@ BOOST_AUTO_TEST_CASE( HistoricV0WireFixtures ) {
                            singleKeyCiphertext, recoveredKey, *publicKeys[keyIndex], aesAad ) ==
             twoKeyAadMessage );
     }
+}
+
+// Callers that re-execute historic encryptions need the V0 profile to keep producing exactly the
+// bytes of the pre-versioning implementation, so compare with its frozen output.
+BOOST_AUTO_TEST_CASE( HistoricV0EncryptionIsByteIdentical ) {
+    const libBLS::TEPublicKey publicKey1( libBLS::TEPrivateKey(
+        libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::PRIVATE_KEY_1 ) ) );
+    const libBLS::TEPublicKey publicKey2( libBLS::TEPrivateKey(
+        libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::PRIVATE_KEY_2 ) ) );
+
+    const std::vector< uint8_t > seedBytes =
+        libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::SEED );
+    libBLS::Seed256 seed{};
+    BOOST_REQUIRE_EQUAL( seedBytes.size(), seed.data.size() );
+    std::copy( seedBytes.begin(), seedBytes.end(), seed.data.begin() );
+
+    auto encryptV0 = [&seed]( const std::string& message,
+                         const std::vector< libBLS::TEPublicKey >& publicKeys, bool withAad ) {
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V0 );
+        if ( withAad ) {
+            metaData.associatedDataAesGcm =
+                libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::AES_AAD );
+            metaData.associatedDataTE =
+                libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::TE_AAD );
+        }
+        const std::vector< uint8_t > messageBytes( message.begin(), message.end() );
+        return libBLS::ThresholdEncryption::encryptDeterministic(
+            messageBytes, publicKeys, seed, metaData )
+            .toBytes();
+    };
+
+    BOOST_REQUIRE(
+        encryptV0( legacy_v0_fixtures::ONE_KEY_NO_AAD_MESSAGE, { publicKey1 }, false ) ==
+        libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::ONE_KEY_NO_AAD ) );
+    BOOST_REQUIRE( encryptV0( legacy_v0_fixtures::ONE_KEY_AAD_MESSAGE, { publicKey1 }, true ) ==
+                   libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::ONE_KEY_AAD ) );
+    BOOST_REQUIRE(
+        encryptV0( legacy_v0_fixtures::TWO_KEY_AAD_MESSAGE, { publicKey1, publicKey2 }, true ) ==
+        libBLS::ThresholdUtils::hexCStringToBytes( legacy_v0_fixtures::TWO_KEY_AAD ) );
 }
 
 BOOST_AUTO_TEST_CASE( CheckSigners ) {

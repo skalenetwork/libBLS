@@ -81,7 +81,7 @@ Ciphertext Ciphertext::fromBytes( const std::vector< uint8_t >& bytes, bool _val
         // do not validate CipheredKey here
         // if validation is enabled, CipheredKey is validated in Ciphertext's constructor
         // otherwise we don't need validation at all
-        keys.push_back( CipheredKey::fromBytes( keyBytes, false, version ) );
+        keys.push_back( CipheredKey::fromBytes( keyBytes, version, false ) );
     }
 
     // Get data bytes

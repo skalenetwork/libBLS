@@ -49,7 +49,8 @@ For test setups that need a complete sample key set, see `generateKeys` in `test
 
 ```cpp
 // message is a std::vector<uint8_t>; common_public is a TEPublicKey.
-libBLS::EncryptMetaData metaData;
+// The encryption version is required. Use V0 while any reader still runs a library without V1.
+libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
 // Optional TE AAD: verified during validateEncryption and share validation
 // metaData.associatedDataTE = std::vector<uint8_t>{ ... };
 // Optional AES-GCM AAD: authenticated during AES decryption

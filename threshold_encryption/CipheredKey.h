@@ -48,9 +48,13 @@ public:
 
     /**
      * @brief Converts bytes to CipheredKey
+     *
+     * The serialized key does not carry its version, so the caller must always provide the one
+     * from the header of the Ciphertext the key belongs to. It has no default on purpose: a key
+     * parsed with the wrong version is combined into a wrong AES key without any error.
      */
     static CipheredKey fromBytes( std::array< uint8_t, CIPHERED_KEY_SIZE_BYTES > _bytes,
-        bool _validate = true, TEVersion _version = LATEST_TE_VERSION );
+        TEVersion _version, bool _validate = true );
 
     /**
      * @brief Validates the CipheredKey
