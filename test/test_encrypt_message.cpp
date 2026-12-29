@@ -81,7 +81,7 @@ BOOST_AUTO_TEST_CASE( EncryptMessage ) {
 
         // encrypt message using libBLS
         libBLS::TEPublicKey publicKey( pKeyStr, libBLS::Base::HEXA );
-        libBLS::EncryptMetaData metaData;
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
         metaData.associatedDataAesGcm = additionalAuthenticatedDataAES;
         metaData.associatedDataTE = additionalAuthenticatedDataTE;
 
@@ -166,7 +166,7 @@ BOOST_AUTO_TEST_CASE( EncryptMessage ) {
         for ( const auto& publicKey : publicKeysStr ) {
             commonPublicKeys.push_back( libBLS::TEPublicKey( publicKey, libBLS::Base::HEXA ) );
         }
-        libBLS::EncryptMetaData metaData;
+        libBLS::EncryptMetaData metaData( libBLS::EncryptionVersion::V1 );
         metaData.associatedDataAesGcm = additionalAuthenticatedDataAES;
         metaData.associatedDataTE = additionalAuthenticatedDataTE;
         libBLS::Ciphertext ciphertext =

@@ -64,6 +64,11 @@ struct CipheredKeyResult {
  * @brief Metadata used during encryption
  */
 struct EncryptMetaData {
+    // The version has no default on purpose: it changes the output bytes and which readers can
+    // decrypt them, so it must not change silently when the library is upgraded.
+    explicit EncryptMetaData( EncryptionVersion _encryptionVersion )
+        : encryptionVersion( _encryptionVersion ) {}
+
     // Optional associated data for AES GCM
     // Is used at encryption and at decryption stages only. Does not obey to threshold
     // guarantees since it is associated with symmetric encryption.
@@ -75,10 +80,10 @@ struct EncryptMetaData {
     // validateEncryption fails with this associated data.
     std::optional< std::vector< uint8_t > > associatedDataTE;
 
-    // Complete encryption profile. V1 is the current default. This controls
-    // the TE wire/masking version for all encryption and the deterministic
-    // AES-GCM IV derivation version when a seed is supplied.
-    EncryptionVersion encryptionVersion = LATEST_ENCRYPTION_VERSION;
+    // Complete encryption profile. This controls the TE wire/masking version
+    // for all encryption and the deterministic AES-GCM IV derivation version
+    // when a seed is supplied.
+    EncryptionVersion encryptionVersion;
 };
 
 class TE {
@@ -118,19 +123,20 @@ public:
         TEVersion version = LATEST_TE_VERSION );
 
     static CipherResult encryptWithAES( const std::vector< uint8_t >& message,
-        const algebra::G2Point& commonPublic, const EncryptMetaData& metaData = EncryptMetaData() );
+        const algebra::G2Point& commonPublic,
+        const EncryptMetaData& metaData = EncryptMetaData( LATEST_ENCRYPTION_VERSION ) );
 
     static CipherResult encryptWithAES( const std::vector< uint8_t >& message,
         const std::vector< algebra::G2Point >& commonPublic,
-        const EncryptMetaData& metaData = EncryptMetaData() );
+        const EncryptMetaData& metaData = EncryptMetaData( LATEST_ENCRYPTION_VERSION ) );
 
     static CipherResult encryptWithAESDeterministic( const std::vector< uint8_t >& message,
         const algebra::G2Point& commonPublic, const Seed256& seed,
-        const EncryptMetaData& metaData = EncryptMetaData() );
+        const EncryptMetaData& metaData );
 
     static CipherResult encryptWithAESDeterministic( const std::vector< uint8_t >& message,
         const std::vector< algebra::G2Point >& commonPublic, const Seed256& seed,
-        const EncryptMetaData& metaData = EncryptMetaData() );
+        const EncryptMetaData& metaData );
 
     static std::pair< std::string, RandSecret > encryptMessage(
         const std::vector< uint8_t >& message, const std::string& commonPublic );

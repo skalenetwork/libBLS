@@ -56,14 +56,17 @@ public:
      * @param _message The message to be encrypted
      * @param _commonPublic The common public key used for encryption.
      * Public key is validated on constructor. Thus it is assumed to be always valid.
+     * @param _metaData Encryption version and optional associated data. If omitted, the latest
+     * version is used, which readers on older library versions cannot decrypt.
      * @return Ciphertext - Struct containing TE(AESKey) and AESKey(message)
      */
     static Ciphertext encrypt( const std::vector< uint8_t >& _message,
-        const TEPublicKey& _commonPublic, const EncryptMetaData& _metaData = EncryptMetaData() );
+        const TEPublicKey& _commonPublic,
+        const EncryptMetaData& _metaData = EncryptMetaData( LATEST_ENCRYPTION_VERSION ) );
 
     static Ciphertext encrypt( const std::vector< uint8_t >& _message,
         const std::vector< TEPublicKey >& _commonPublic,
-        const EncryptMetaData& _metaData = EncryptMetaData() );
+        const EncryptMetaData& _metaData = EncryptMetaData( LATEST_ENCRYPTION_VERSION ) );
 
     /**
      * @brief Encrypts a message deterministically using threshold encryption.
@@ -72,15 +75,16 @@ public:
      * @param _message The message to be encrypted
      * @param _commonPublic The common public key used for encryption.
      * @param _seed The seed used for deterministic key and scalar derivation.
+     * @param _metaData Encryption version and optional associated data. Always required: the same
+     * inputs give different bytes in different versions, so all callers must agree on it.
      * @return Ciphertext - Struct containing TE(AESKey) and AESKey(message)
      */
     static Ciphertext encryptDeterministic( const std::vector< uint8_t >& _message,
-        const TEPublicKey& _commonPublic, const Seed256& _seed,
-        const EncryptMetaData& _metaData = EncryptMetaData() );
+        const TEPublicKey& _commonPublic, const Seed256& _seed, const EncryptMetaData& _metaData );
 
     static Ciphertext encryptDeterministic( const std::vector< uint8_t >& _message,
         const std::vector< TEPublicKey >& _commonPublic, const Seed256& _seed,
-        const EncryptMetaData& _metaData = EncryptMetaData() );
+        const EncryptMetaData& _metaData );
 
     /**
      * @brief Validates the TE ciphered key. Single threaded.

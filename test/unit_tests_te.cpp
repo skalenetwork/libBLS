@@ -570,9 +570,16 @@ BOOST_AUTO_TEST_CASE( CipheredKey ) {
 
         // convert to bytes & back
         std::array< uint8_t, libBLS::CipheredKey::CIPHERED_KEY_SIZE_BYTES > bytes = key.toBytes();
-        libBLS::CipheredKey restoredKey = libBLS::CipheredKey::fromBytes( bytes );
+        libBLS::CipheredKey restoredKey = libBLS::CipheredKey::fromBytes( bytes, key.getVersion() );
 
         BOOST_REQUIRE( key == restoredKey );
+
+        // the version is not part of the serialized key: it is the one given by the caller
+        for ( auto version : { libBLS::TEVersion::V0, libBLS::TEVersion::V1 } ) {
+            libBLS::CipheredKey versionedKey = libBLS::CipheredKey::fromBytes( bytes, version );
+            BOOST_REQUIRE( versionedKey.getVersion() == version );
+            BOOST_REQUIRE( versionedKey.toBytes() == bytes );
+        }
     }
 }
 
@@ -775,7 +782,7 @@ BOOST_AUTO_TEST_CASE( EncryptionWithAES_AAD ) {
     libBLS::algebra::FrScalar secretKey = libBLS::algebra::FrScalar::random();
     libBLS::algebra::G2Point publicKey = secretKey * libBLS::algebra::G2Point::generator();
 
-    libBLS::EncryptMetaData encryptMeta;
+    libBLS::EncryptMetaData encryptMeta( libBLS::EncryptionVersion::V1 );
     encryptMeta.associatedDataAesGcm = aad;
 
     // Encrypt with AAD
@@ -822,7 +829,7 @@ BOOST_AUTO_TEST_CASE( EncryptionWithAES_WrongAAD ) {
     libBLS::algebra::FrScalar secretKey = libBLS::algebra::FrScalar::random();
     libBLS::algebra::G2Point publicKey = secretKey * libBLS::algebra::G2Point::generator();
 
-    libBLS::EncryptMetaData encryptMeta;
+    libBLS::EncryptMetaData encryptMeta( libBLS::EncryptionVersion::V1 );
     encryptMeta.associatedDataAesGcm = aad;
 
     // Encrypt with AAD
